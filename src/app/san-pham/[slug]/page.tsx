@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { ProductArtwork } from "@/components/ProductArtwork";
 import { ProductDetailActions } from "@/components/ProductDetailActions";
+import { VideoPlayer } from "@/components/VideoPlayer";
 import { getProductBySlug, stripDownloadUrl } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -41,12 +42,9 @@ export default async function ProductDetailPage({
         <div className="space-y-6 lg:col-span-8">
           <div className="overflow-hidden rounded-3xl border border-white/10">
             {product.demoVideoUrl ? (
-              <video
-                src={product.demoVideoUrl}
-                controls
-                playsInline
-                className="aspect-video w-full bg-black object-cover"
-              />
+              <div className="aspect-video w-full">
+                <VideoPlayer url={product.demoVideoUrl} />
+              </div>
             ) : (
               <div className="aspect-video w-full">
                 <ProductArtwork product={product} />

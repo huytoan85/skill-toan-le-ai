@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, ShoppingBag, X } from "lucide-react";
 import { formatVnd } from "@/lib/pricing";
 import { useCart } from "./CartProvider";
 import { ProductArtwork } from "./ProductArtwork";
+import { VideoPlayer } from "./VideoPlayer";
 
 export function DemoModal() {
   const { demoProduct, closeDemo, openDirectCheckout } = useCart();
@@ -32,13 +33,7 @@ export function DemoModal() {
         <div className="grid md:grid-cols-5">
           <div className="relative min-h-[240px] md:col-span-2">
             {demoProduct.demoVideoUrl ? (
-              <video
-                src={demoProduct.demoVideoUrl}
-                controls
-                autoPlay
-                playsInline
-                className="h-full w-full bg-black object-cover"
-              />
+              <VideoPlayer url={demoProduct.demoVideoUrl} autoPlay />
             ) : (
               <ProductArtwork product={demoProduct} />
             )}
