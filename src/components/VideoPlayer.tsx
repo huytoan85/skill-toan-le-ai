@@ -26,12 +26,12 @@ function parseEmbed(rawUrl: string): {
     };
   }
 
-  // Google Drive
+  // Google Drive (skill demos are vertical 9:16)
   const driveMatch = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
   if (driveMatch?.[1]) {
     return {
       embedUrl: `https://drive.google.com/file/d/${driveMatch[1]}/preview`,
-      isVertical: false,
+      isVertical: true,
     };
   }
 
@@ -41,7 +41,7 @@ function parseEmbed(rawUrl: string): {
 export function VideoPlayer({
   url,
   autoPlay = false,
-  className = "max-h-[72vh] w-full bg-black object-contain",
+  className = "max-h-[75vh] w-full bg-black object-contain",
 }: {
   url: string;
   autoPlay?: boolean;
@@ -52,8 +52,10 @@ export function VideoPlayer({
   if (embed) {
     return (
       <div
-        className={`mx-auto w-full bg-black ${
-          embed.isVertical ? "aspect-[9/16] max-h-[72vh] max-w-[360px]" : "aspect-video"
+        className={`mx-auto bg-black ${
+          embed.isVertical
+            ? "aspect-[9/16] h-[68vh] max-h-[680px] w-auto max-w-full"
+            : "aspect-video w-full"
         }`}
       >
         <iframe

@@ -18,7 +18,7 @@ export function DemoModal() {
       onClick={closeDemo}
     >
       <div
-        className="glass-card relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl shadow-2xl"
+        className="glass-card relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-3xl shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -31,12 +31,12 @@ export function DemoModal() {
         </button>
 
         <div className="flex flex-col md:flex-row">
-          <div className="flex w-full shrink-0 items-center justify-center bg-black md:w-[340px] lg:w-[370px]">
+          <div className="flex w-full shrink-0 items-center justify-center bg-black md:w-[380px] lg:w-[420px]">
             {demoProduct.demoVideoUrl ? (
               <VideoPlayer
                 url={demoProduct.demoVideoUrl}
                 autoPlay
-                className="max-h-[58vh] w-full bg-black object-contain md:max-h-[78vh]"
+                className="max-h-[68vh] w-full bg-black object-contain md:max-h-[82vh]"
               />
             ) : (
               <div className="aspect-[9/16] max-h-[55vh] w-full md:max-h-[72vh]">
