@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sendAdminNewOrderEmail } from "@/lib/email";
 import { getOrderByCode, saveOrder } from "@/lib/store";
 import { sendTelegramOrderNotification } from "@/lib/telegram";
 
@@ -25,13 +26,17 @@ export async function POST(
   const origin =
     process.env.NEXT_PUBLIC_SITE_URL ||
     req.headers.get("origin") ||
-    "http://localhost:3000";
+    "https://skill-toan-le-ai.vercel.app";
 
-  const tg = await sendTelegramOrderNotification(order, origin);
+  const [tg, adminMail] = await Promise.all([
+    sendTelegramOrderNotification(order, origin),
+    sendAdminNewOrderEmail(order, origin),
+  ]);
 
   return NextResponse.json({
     ok: true,
     order,
     telegramSent: tg.sent,
+    adminEmailSent: adminMail.sent,
   });
 }
