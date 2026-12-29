@@ -19,6 +19,61 @@ const LOCAL_FILE =
     ? path.join(os.tmpdir(), "skill-toan-le-ai-store.json")
     : path.join(process.cwd(), ".data", "store.json");
 
+function isSupabaseRpcConfigured(): boolean {
+  return Boolean(
+    process.env.SUPABASE_URL &&
+      process.env.SUPABASE_ANON_KEY &&
+      process.env.SUPABASE_STORE_SECRET
+  );
+}
+
+async function supabaseGet(): Promise<StoreData | null> {
+  const url = process.env.SUPABASE_URL!.replace(/\/$/, "");
+  const anonKey = process.env.SUPABASE_ANON_KEY!;
+  const secret = process.env.SUPABASE_STORE_SECRET!;
+
+  const res = await fetch(`${url}/rest/v1/rpc/skill_store_get`, {
+    method: "POST",
+    headers: {
+      apikey: anonKey,
+      Authorization: `Bearer ${anonKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ p_secret: secret }),
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Supabase RPC GET failed (${res.status}): ${text}`);
+  }
+
+  const data = (await res.json()) as StoreData | null;
+  return data ?? null;
+}
+
+async function supabaseSet(store: StoreData): Promise<void> {
+  const url = process.env.SUPABASE_URL!.replace(/\/$/, "");
+  const anonKey = process.env.SUPABASE_ANON_KEY!;
+  const secret = process.env.SUPABASE_STORE_SECRET!;
+
+  const res = await fetch(`${url}/rest/v1/rpc/skill_store_set`, {
+    method: "POST",
+    headers: {
+      apikey: anonKey,
+      Authorization: `Bearer ${anonKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ p_secret: secret, p_data: store }),
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Supabase RPC SET failed (${res.status}): ${text}`);
+  }
+}
+
 function isUpstashConfigured(): boolean {
   return Boolean(
     process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
@@ -74,6 +129,13 @@ async function writeLocalStore(store: StoreData): Promise<void> {
 }
 
 export async function readStore(): Promise<StoreData> {
+  if (isSupabaseRpcConfigured()) {
+    const existing = await supabaseGet();
+    if (existing) return existing;
+    const initial = createInitialStoreData();
+    await supabaseSet(initial);
+    return initial;
+  }
   if (isUpstashConfigured()) {
     const existing = await upstashGet();
     if (existing) return existing;
@@ -85,6 +147,10 @@ export async function readStore(): Promise<StoreData> {
 }
 
 export async function writeStore(store: StoreData): Promise<void> {
+  if (isSupabaseRpcConfigured()) {
+    await supabaseSet(store);
+    return;
+  }
   if (isUpstashConfigured()) {
     await upstashSet(store);
     return;
@@ -165,15 +231,16 @@ export async function saveOrder(order: Order): Promise<Order> {
 export async function getUserByEmail(email: string): Promise<User | undefined> {
   const normalized = email.trim().toLowerCase();
   const store = await readStore();
-  return store.users.find((u) => u.email.toLowerCase() === normalized);
+  return store.users.find((u) => u.email.trim().toLowerCase() === normalized);
 }
 
 export async function createUser(user: User): Promise<User> {
   const store = await readStore();
   const normalized = user.email.trim().toLowerCase();
-  store.users.push({ ...user, email: normalized });
+  const newUser = { ...user, email: normalized };
+  store.users.push(newUser);
   await writeStore(store);
-  return { ...user, email: normalized };
+  return newUser;
 }
 
 export async function getEntitlement(email: string): Promise<Entitlement> {

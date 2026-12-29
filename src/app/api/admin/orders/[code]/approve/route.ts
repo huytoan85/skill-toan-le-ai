@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
+import { generateActivationCode, sendActivationEmail } from "@/lib/email";
 import { getOrderByCode, grantEntitlement, saveOrder } from "@/lib/store";
 
 export async function POST(
-  _req: Request,
+  req: Request,
   context: { params: Promise<{ code: string }> }
 ) {
   if (!(await isAdminAuthenticated())) {
@@ -19,6 +20,9 @@ export async function POST(
     );
   }
 
+  if (!order.activationCode) {
+    order.activationCode = generateActivationCode();
+  }
   order.status = "approved";
   order.updatedAt = new Date().toISOString();
   await saveOrder(order);
@@ -33,5 +37,19 @@ export async function POST(
     order.isAllAccess
   );
 
-  return NextResponse.json({ ok: true, order, entitlement });
+  const origin =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    req.headers.get("origin") ||
+    "https://skill-toan-le-ai.vercel.app";
+
+  const emailResult = await sendActivationEmail(order, origin);
+
+  return NextResponse.json({
+    ok: true,
+    order,
+    entitlement,
+    activationCode: order.activationCode,
+    emailSent: emailResult.sent,
+    emailReason: emailResult.reason,
+  });
 }

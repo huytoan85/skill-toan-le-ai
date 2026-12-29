@@ -39,11 +39,12 @@ Mở trình duyệt tại `http://localhost:3000`.
 
 ---
 
-## 3. Gắn Upstash Redis miễn phí (Bắt buộc khi chạy trên Vercel)
+## 3. Gửi Email mã kích hoạt tự động (Gmail SMTP miễn phí)
 
-Trên Vercel (Serverless), hệ thống không lưu file `.data/store.json` lâu dài được nên cần nối **Upstash Redis** (có gói miễn phí):
-1. Trong dự án trên Vercel, vào tab **Storage** → **Create Database** → chọn **Upstash Redis** (hoặc tạo trực tiếp tại `console.upstash.com`).
-2. Copy `UPSTASH_REDIS_REST_URL` và `UPSTASH_REDIS_REST_TOKEN` dán vào **Environment Variables** của Vercel rồi **Redeploy**.
+Khi Admin bấm **Duyệt & Mở khóa**, hệ thống tự sinh mã kích hoạt `TL-XXXX-XXXX` và gửi email kèm link kích hoạt `/kich-hoat` cho khách nếu bạn thêm 2 biến môi trường sau trên Vercel:
+- `SMTP_USER`: Địa chỉ Gmail gửi thư (VD: `skilltoanle@gmail.com`)
+- `SMTP_PASS`: **App Password** 16 ký tự của Gmail (tạo tại Google Account → Security → 2-Step Verification → App Passwords).
+*(Hoặc dùng `RESEND_API_KEY` nếu bạn gửi qua Resend).*
 
 ---
 

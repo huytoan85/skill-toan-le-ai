@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import {
   CheckCircle2,
+  Copy,
   Edit3,
   Loader2,
   Lock,
@@ -118,14 +119,37 @@ export default function AdminPage() {
       method: "POST",
     });
     if (res.ok) {
-      showToast(
-        action === "approve"
-          ? `Đã duyệt & mở khóa đơn ${code}`
-          : `Đã hủy đơn ${code}`
-      );
+      const data = (await res.json()) as {
+        activationCode?: string;
+        emailSent?: boolean;
+      };
+      if (action === "approve") {
+        const emailNote = data.emailSent
+          ? "Đã gửi email mã kích hoạt cho khách."
+          : "Chưa cấu hình SMTP/Resend — hãy bấm Copy mã gửi khách.";
+        showToast(
+          `Đã duyệt đơn ${code}! Mã kích hoạt: ${data.activationCode}. ${emailNote}`
+        );
+      } else {
+        showToast(`Đã hủy đơn ${code}`);
+      }
       await loadAll();
     }
     setBusy(false);
+  }
+
+  function copyActivationMessage(order: Order) {
+    const link = `${window.location.origin}/kich-hoat?code=${encodeURIComponent(
+      order.activationCode || ""
+    )}&email=${encodeURIComponent(order.email)}`;
+    const msg = [
+      `Skill Toàn Lê AI — Đơn ${order.code} đã được duyệt!`,
+      `Email: ${order.email}`,
+      `Mã kích hoạt: ${order.activationCode}`,
+      `Link kích hoạt & tải file: ${link}`,
+    ].join("\n");
+    void navigator.clipboard.writeText(msg);
+    showToast(`Đã chép tin nhắn & mã kích hoạt đơn ${order.code}`);
   }
 
   function openNewProduct() {
@@ -436,9 +460,24 @@ export default function AdminPage() {
                         >
                           {st.text}
                         </span>
+                        {order.activationCode && (
+                          <div className="mt-1 font-mono text-[11px] font-bold text-cyan-300">
+                            {order.activationCode}
+                          </div>
+                        )}
                       </td>
                       <td className="px-4 py-3 text-right">
                         <div className="inline-flex items-center gap-1.5">
+                          {order.status === "approved" && order.activationCode && (
+                            <button
+                              type="button"
+                              onClick={() => copyActivationMessage(order)}
+                              className="inline-flex items-center gap-1 rounded-lg bg-cyan-500/15 px-2.5 py-1.5 text-[11px] font-bold text-cyan-300 hover:bg-cyan-500/25"
+                            >
+                              <Copy className="h-3.5 w-3.5" />
+                              Copy mã gửi khách
+                            </button>
+                          )}
                           {order.status !== "approved" && (
                             <button
                               type="button"

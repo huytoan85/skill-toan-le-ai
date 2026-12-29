@@ -48,6 +48,7 @@ export interface Order {
   discountVnd: number;
   totalVnd: number;
   discountLabel?: string;
+  activationCode?: string;
   status: OrderStatus;
   createdAt: string;
   updatedAt: string;

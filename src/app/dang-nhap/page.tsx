@@ -1,6 +1,7 @@
 "use client";
 
 import React, { Suspense, useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Cpu, Loader2, Lock, Mail, User } from "lucide-react";
 import { useCart } from "@/components/CartProvider";
@@ -162,6 +163,13 @@ function AuthFormContent() {
             {tab === "login" ? "Đăng nhập" : "Tạo tài khoản"}
           </button>
         </form>
+
+        <div className="mt-5 border-t border-white/10 pt-4 text-center text-xs text-slate-400">
+          Đã nhận mã kích hoạt từ Admin?{" "}
+          <Link href="/kich-hoat" className="font-semibold text-cyan-400 hover:underline">
+            Nhập mã kích hoạt để vào tải Skill →
+          </Link>
+        </div>
       </div>
     </div>
   );
