@@ -298,3 +298,24 @@ export async function getBonuses(): Promise<BonusItem[]> {
   const store = await readStore();
   return store.bonuses;
 }
+
+export async function saveBonus(bonus: BonusItem): Promise<BonusItem> {
+  const store = await readStore();
+  const idx = store.bonuses.findIndex((b) => b.id === bonus.id);
+  if (idx >= 0) {
+    store.bonuses[idx] = bonus;
+  } else {
+    store.bonuses.push(bonus);
+  }
+  await writeStore(store);
+  return bonus;
+}
+
+export async function deleteBonus(id: string): Promise<boolean> {
+  const store = await readStore();
+  const before = store.bonuses.length;
+  store.bonuses = store.bonuses.filter((b) => b.id !== id);
+  if (store.bonuses.length === before) return false;
+  await writeStore(store);
+  return true;
+}

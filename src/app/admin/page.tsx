@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Copy,
   Edit3,
+  Gift,
   Image as ImageIcon,
   Loader2,
   Lock,
@@ -22,7 +23,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { formatVnd } from "@/lib/pricing";
-import type { Order, Product, StoreSettings } from "@/lib/types";
+import type { BonusItem, Order, Product, StoreSettings } from "@/lib/types";
 
 const ORDER_STATUS_LABEL: Record<
   Order["status"],
@@ -39,10 +40,13 @@ export default function AdminPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
-  const [tab, setTab] = useState<"orders" | "products" | "settings">("orders");
+  const [tab, setTab] = useState<"orders" | "products" | "bonuses" | "settings">(
+    "orders"
+  );
 
   const [orders, setOrders] = useState<Order[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
+  const [bonuses, setBonuses] = useState<BonusItem[]>([]);
   const [settings, setSettings] = useState<StoreSettings | null>(null);
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState("");
@@ -52,15 +56,18 @@ export default function AdminPage() {
     null
   );
   const [deliverablesText, setDeliverablesText] = useState("");
-  const [uploadingField, setUploadingField] = useState<"cover" | "video" | null>(
+  const [editingBonus, setEditingBonus] = useState<Partial<BonusItem> | null>(
     null
   );
+  const [uploadingField, setUploadingField] = useState<
+    "cover" | "video" | "product_file" | "bonus_file" | null
+  >(null);
 
   async function handleMediaUpload(
-    field: "cover" | "video",
+    field: "cover" | "video" | "product_file" | "bonus_file",
     file: File | undefined
   ) {
-    if (!file || !editingProduct) return;
+    if (!file) return;
     setUploadingField(field);
     try {
       const blob = await upload(file.name, file, {
@@ -72,11 +79,21 @@ export default function AdminPage() {
           prev ? { ...prev, coverImage: blob.url } : prev
         );
         showToast("Đã upload ảnh bìa thành công!");
-      } else {
+      } else if (field === "video") {
         setEditingProduct((prev) =>
           prev ? { ...prev, demoVideoUrl: blob.url } : prev
         );
         showToast("Đã upload video demo thành công!");
+      } else if (field === "product_file") {
+        setEditingProduct((prev) =>
+          prev ? { ...prev, downloadUrl: blob.url } : prev
+        );
+        showToast("Đã upload file cài đặt thành công!");
+      } else {
+        setEditingBonus((prev) =>
+          prev ? { ...prev, downloadUrl: blob.url } : prev
+        );
+        showToast("Đã upload file quà tặng thành công!");
       }
     } catch (err) {
       showToast(
@@ -95,9 +112,10 @@ export default function AdminPage() {
   const loadAll = useCallback(async () => {
     setBusy(true);
     try {
-      const [oRes, pRes, sRes] = await Promise.all([
+      const [oRes, pRes, bRes, sRes] = await Promise.all([
         fetch("/api/admin/orders", { cache: "no-store" }),
         fetch("/api/admin/products", { cache: "no-store" }),
+        fetch("/api/admin/bonuses", { cache: "no-store" }),
         fetch("/api/admin/settings", { cache: "no-store" }),
       ]);
       if (oRes.ok) {
@@ -107,6 +125,10 @@ export default function AdminPage() {
       if (pRes.ok) {
         const d = (await pRes.json()) as { products: Product[] };
         setProducts(d.products);
+      }
+      if (bRes.ok) {
+        const d = (await bRes.json()) as { bonuses: BonusItem[] };
+        setBonuses(d.bonuses);
       }
       if (sRes.ok) {
         const d = (await sRes.json()) as { settings: StoreSettings };
@@ -435,6 +457,18 @@ export default function AdminPage() {
         </button>
         <button
           type="button"
+          onClick={() => setTab("bonuses")}
+          className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
+            tab === "bonuses"
+              ? "bg-cyan-500/20 text-cyan-300"
+              : "text-slate-400 hover:bg-white/5 hover:text-white"
+          }`}
+        >
+          <Gift className="h-4 w-4" />
+          Quà tặng ({bonuses.length})
+        </button>
+        <button
+          type="button"
           onClick={() => setTab("settings")}
           className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
             tab === "settings"
@@ -628,7 +662,81 @@ export default function AdminPage() {
         </div>
       )}
 
-      {/* TAB 3: SETTINGS */}
+      {/* TAB 3: BONUSES */}
+      {tab === "bonuses" && (
+        <div className="space-y-4">
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() =>
+                setEditingBonus({
+                  badge: `Quà tặng #${bonuses.length + 1}`,
+                  title: "",
+                  description: "",
+                  downloadUrl: "",
+                })
+              }
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 px-4 py-2 text-xs font-bold text-white"
+            >
+              <Plus className="h-4 w-4" />
+              Thêm quà tặng mới
+            </button>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            {bonuses.map((b) => (
+              <div
+                key={b.id}
+                className="glass-card flex flex-col justify-between rounded-2xl p-5"
+              >
+                <div>
+                  <span className="rounded-full bg-indigo-500/20 px-2.5 py-0.5 text-[11px] font-bold text-indigo-300">
+                    {b.badge}
+                  </span>
+                  <h3 className="mt-2.5 text-base font-bold text-white">
+                    {b.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+                    {b.description}
+                  </p>
+                  <p className="mt-2 truncate font-mono text-[11px] text-cyan-300">
+                    File: {b.downloadUrl || "(Chưa gắn file)"}
+                  </p>
+                </div>
+                <div className="mt-4 flex items-center gap-2 border-t border-white/10 pt-3">
+                  <button
+                    type="button"
+                    onClick={() => setEditingBonus({ ...b })}
+                    className="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/20"
+                  >
+                    Sửa & Up file
+                  </button>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      if (!confirm("Xóa quà tặng này?")) return;
+                      setBusy(true);
+                      const res = await fetch(`/api/admin/bonuses/${b.id}`, {
+                        method: "DELETE",
+                      });
+                      if (res.ok) {
+                        showToast("Đã xóa quà tặng");
+                        await loadAll();
+                      }
+                      setBusy(false);
+                    }}
+                    className="rounded-lg bg-rose-500/15 p-1.5 text-rose-300 hover:bg-rose-500/25"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 4: SETTINGS */}
       {tab === "settings" && settings && (
         <form
           onSubmit={handleSaveSettings}
@@ -969,17 +1077,36 @@ export default function AdminPage() {
               <label className="mb-1 block text-xs text-slate-400">
                 Link tải file (.zip / Google Drive / S3 / R2)
               </label>
-              <input
-                value={editingProduct.downloadUrl || ""}
-                onChange={(e) =>
-                  setEditingProduct({
-                    ...editingProduct,
-                    downloadUrl: e.target.value,
-                  })
-                }
-                placeholder="https://drive.google.com/... hoặc link file .zip"
-                className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-white"
-              />
+              <div className="flex gap-2">
+                <input
+                  value={editingProduct.downloadUrl || ""}
+                  onChange={(e) =>
+                    setEditingProduct({
+                      ...editingProduct,
+                      downloadUrl: e.target.value,
+                    })
+                  }
+                  placeholder="https://drive.google.com/... hoặc bấm Up file"
+                  className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-white"
+                />
+                <label className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25">
+                  {uploadingField === "product_file" ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <Upload className="h-3.5 w-3.5" />
+                  )}
+                  Up file
+                  <input
+                    type="file"
+                    className="hidden"
+                    disabled={uploadingField !== null}
+                    onChange={(e) => {
+                      void handleMediaUpload("product_file", e.target.files?.[0]);
+                      e.target.value = "";
+                    }}
+                  />
+                </label>
+              </div>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
@@ -1103,6 +1230,146 @@ export default function AdminPage() {
                 className="rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 px-5 py-2 text-xs font-bold text-white"
               >
                 Lưu sản phẩm
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* BONUS CREATE / EDIT MODAL */}
+      {editingBonus && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md">
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              setBusy(true);
+              const isUpdate = Boolean(editingBonus.id);
+              const res = await fetch(
+                isUpdate
+                  ? `/api/admin/bonuses/${editingBonus.id}`
+                  : "/api/admin/bonuses",
+                {
+                  method: isUpdate ? "PUT" : "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(editingBonus),
+                }
+              );
+              if (res.ok) {
+                setEditingBonus(null);
+                showToast(
+                  isUpdate ? "Đã cập nhật quà tặng" : "Đã thêm quà tặng mới"
+                );
+                await loadAll();
+              }
+              setBusy(false);
+            }}
+            className="glass-card relative w-full max-w-lg space-y-4 rounded-3xl p-6"
+          >
+            <button
+              type="button"
+              onClick={() => setEditingBonus(null)}
+              className="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-slate-300 hover:text-white"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <h3 className="text-lg font-bold text-white">
+              {editingBonus.id ? "Cập nhật quà tặng" : "Thêm quà tặng mới"}
+            </h3>
+
+            <div>
+              <label className="mb-1 block text-xs text-slate-400">
+                Nhãn (VD: Quà tặng #1)
+              </label>
+              <input
+                required
+                value={editingBonus.badge || ""}
+                onChange={(e) =>
+                  setEditingBonus({ ...editingBonus, badge: e.target.value })
+                }
+                className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-white"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1 block text-xs text-slate-400">
+                Tên quà tặng
+              </label>
+              <input
+                required
+                value={editingBonus.title || ""}
+                onChange={(e) =>
+                  setEditingBonus({ ...editingBonus, title: e.target.value })
+                }
+                className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-white"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1 block text-xs text-slate-400">Mô tả</label>
+              <textarea
+                rows={3}
+                value={editingBonus.description || ""}
+                onChange={(e) =>
+                  setEditingBonus({
+                    ...editingBonus,
+                    description: e.target.value,
+                  })
+                }
+                className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-white"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1 block text-xs text-slate-400">
+                File tải quà tặng (.zip / .pdf / .xlsx / Google Drive)
+              </label>
+              <div className="flex gap-2">
+                <input
+                  value={editingBonus.downloadUrl || ""}
+                  onChange={(e) =>
+                    setEditingBonus({
+                      ...editingBonus,
+                      downloadUrl: e.target.value,
+                    })
+                  }
+                  placeholder="Dán link Drive hoặc bấm Up file"
+                  className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-white"
+                />
+                <label className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-xl border border-cyan-400/40 bg-cyan-500/15 px-3 py-2 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/25">
+                  {uploadingField === "bonus_file" ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <Upload className="h-3.5 w-3.5" />
+                  )}
+                  Up file
+                  <input
+                    type="file"
+                    className="hidden"
+                    disabled={uploadingField !== null}
+                    onChange={(e) => {
+                      void handleMediaUpload("bonus_file", e.target.files?.[0]);
+                      e.target.value = "";
+                    }}
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setEditingBonus(null)}
+                className="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300"
+              >
+                Hủy
+              </button>
+              <button
+                type="submit"
+                disabled={busy}
+                className="rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 px-5 py-2 text-xs font-bold text-white"
+              >
+                Lưu quà tặng
               </button>
             </div>
           </form>
