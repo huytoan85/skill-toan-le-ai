@@ -1,20 +1,38 @@
 "use client";
 
-function getEmbedUrl(rawUrl: string): string | null {
+function parseEmbed(rawUrl: string): {
+  embedUrl: string;
+  isVertical: boolean;
+} | null {
   const url = rawUrl.trim();
 
-  // YouTube: watch?v=, youtu.be/, shorts/, embed/
-  const ytMatch = url.match(
-    /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/
-  );
-  if (ytMatch?.[1]) {
-    return `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`;
+  // YouTube Shorts
+  const shortsMatch = url.match(/youtube\.com\/shorts\/([A-Za-z0-9_-]{6,})/);
+  if (shortsMatch?.[1]) {
+    return {
+      embedUrl: `https://www.youtube.com/embed/${shortsMatch[1]}?rel=0`,
+      isVertical: true,
+    };
   }
 
-  // Google Drive: drive.google.com/file/d/<ID>/...
+  // Standard YouTube
+  const ytMatch = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/
+  );
+  if (ytMatch?.[1]) {
+    return {
+      embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`,
+      isVertical: false,
+    };
+  }
+
+  // Google Drive
   const driveMatch = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
   if (driveMatch?.[1]) {
-    return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+    return {
+      embedUrl: `https://drive.google.com/file/d/${driveMatch[1]}/preview`,
+      isVertical: false,
+    };
   }
 
   return null;
@@ -23,23 +41,29 @@ function getEmbedUrl(rawUrl: string): string | null {
 export function VideoPlayer({
   url,
   autoPlay = false,
-  className = "h-full w-full bg-black object-contain",
+  className = "max-h-[72vh] w-full bg-black object-contain",
 }: {
   url: string;
   autoPlay?: boolean;
   className?: string;
 }) {
-  const embedUrl = getEmbedUrl(url);
+  const embed = parseEmbed(url);
 
-  if (embedUrl) {
+  if (embed) {
     return (
-      <iframe
-        src={embedUrl}
-        title="Video demo"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowFullScreen
-        className="h-full min-h-[240px] w-full border-0 bg-black"
-      />
+      <div
+        className={`mx-auto w-full bg-black ${
+          embed.isVertical ? "aspect-[9/16] max-h-[72vh] max-w-[360px]" : "aspect-video"
+        }`}
+      >
+        <iframe
+          src={embed.embedUrl}
+          title="Video demo"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          className="h-full w-full border-0 bg-black"
+        />
+      </div>
     );
   }
 

@@ -40,13 +40,14 @@ export default async function ProductDetailPage({
 
       <div className="grid gap-8 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-8">
-          <div className="overflow-hidden rounded-3xl border border-white/10">
+          <div className="flex items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-black">
             {product.demoVideoUrl ? (
-              <div className="aspect-video w-full">
-                <VideoPlayer url={product.demoVideoUrl} />
-              </div>
+              <VideoPlayer
+                url={product.demoVideoUrl}
+                className="max-h-[75vh] w-full bg-black object-contain"
+              />
             ) : (
-              <div className="aspect-video w-full">
+              <div className="aspect-[9/16] max-h-[65vh] w-full max-w-[380px]">
                 <ProductArtwork product={product} />
               </div>
             )}

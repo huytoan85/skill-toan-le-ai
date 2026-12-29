@@ -95,7 +95,7 @@ export function MarketplaceClient() {
   return (
     <div className="pb-28">
       {/* HERO SECTION */}
-      <section className="mx-auto max-w-6xl px-4 pb-12 pt-10 md:pt-16">
+      <section className="mx-auto max-w-6xl px-4 pb-8 pt-6 md:pb-12 md:pt-14">
         <div className="grid items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-semibold text-cyan-300">
@@ -224,7 +224,7 @@ export function MarketplaceClient() {
         </div>
 
         {/* Category Filter Chips */}
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="no-scrollbar mt-4 flex gap-2 overflow-x-auto pb-1 sm:mt-5 sm:flex-wrap sm:overflow-visible">
           {CATEGORIES.map((cat) => {
             const active = activeCategory === cat;
             return (
@@ -232,7 +232,7 @@ export function MarketplaceClient() {
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition ${
+                className={`shrink-0 rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition ${
                   active
                     ? "border-cyan-400/50 bg-cyan-500/20 text-cyan-300"
                     : "border-white/10 bg-white/5 text-slate-300 hover:border-white/25 hover:text-white"
@@ -263,7 +263,7 @@ export function MarketplaceClient() {
             </button>
           </div>
         ) : (
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-5 lg:grid-cols-4">
             {filteredProducts.map((product) => {
               const inCart = isInCart(product.id);
               const isComingSoon = product.status === "coming_soon";
@@ -277,19 +277,19 @@ export function MarketplaceClient() {
                   <button
                     type="button"
                     onClick={() => openDemo(product)}
-                    className="relative aspect-[4/3] w-full overflow-hidden text-left"
+                    className="relative aspect-[9/16] w-full overflow-hidden bg-[#070b14] text-left"
                   >
                     <ProductArtwork product={product} />
-                    <div className="absolute bottom-2.5 right-2.5 z-10 rounded-lg border border-white/15 bg-black/75 px-2.5 py-1 font-mono text-xs font-bold text-cyan-300 backdrop-blur-md">
+                    <div className="absolute bottom-2 right-2 z-10 rounded-lg border border-white/15 bg-black/80 px-2 py-0.5 font-mono text-[11px] font-bold text-cyan-300 backdrop-blur-md sm:bottom-2.5 sm:right-2.5 sm:px-2.5 sm:py-1 sm:text-xs">
                       {isComingSoon ? "Sắp ra mắt" : formatVnd(product.priceVnd)}
                     </div>
                   </button>
 
                   {/* Body */}
-                  <div className="flex flex-1 flex-col p-4">
-                    <div className="flex items-center justify-between gap-2 text-[11px]">
+                  <div className="flex flex-1 flex-col p-2.5 sm:p-4">
+                    <div className="flex items-center justify-between gap-1.5 text-[10px] sm:text-[11px]">
                       <span
-                        className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-semibold ${
+                        className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-semibold sm:px-2 ${
                           product.type === "tool"
                             ? "bg-indigo-500/15 text-indigo-300"
                             : "bg-cyan-500/15 text-cyan-300"
@@ -302,45 +302,46 @@ export function MarketplaceClient() {
                         )}
                         {product.type === "tool" ? "Tool Flow" : "AI Skill"}
                       </span>
-                      <span className="truncate text-slate-400">
+                      <span className="hidden truncate text-slate-400 sm:inline">
                         {product.osSupport}
                       </span>
                     </div>
 
                     <Link
                       href={`/san-pham/${product.slug}`}
-                      className="mt-2.5 line-clamp-2 text-base font-bold leading-snug text-white transition-colors group-hover:text-cyan-300"
+                      className="mt-2 line-clamp-2 text-[13px] font-bold leading-snug text-white transition-colors group-hover:text-cyan-300 sm:mt-2.5 sm:text-base"
                     >
                       {product.title}
                     </Link>
 
-                    <p className="mt-2 line-clamp-3 flex-1 text-xs leading-relaxed text-slate-400">
+                    <p className="mt-1.5 line-clamp-2 flex-1 text-[11px] leading-relaxed text-slate-400 sm:mt-2 sm:line-clamp-3 sm:text-xs">
                       {product.shortDesc}
                     </p>
 
-                    <div className="mt-4 flex items-center gap-2 border-t border-white/10 pt-3">
+                    <div className="mt-3 flex items-center gap-1.5 border-t border-white/10 pt-2.5 sm:mt-4 sm:gap-2 sm:pt-3">
                       {isComingSoon ? (
                         <button
                           type="button"
                           onClick={() => openDemo(product)}
-                          className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10"
+                          className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 py-2 text-[11px] font-semibold text-slate-300 hover:bg-white/10 sm:text-xs"
                         >
                           <Play className="h-3.5 w-3.5" />
-                          Xem trước thông tin
+                          Xem trước
                         </button>
                       ) : (
                         <>
                           <button
                             type="button"
                             onClick={() => openDirectCheckout(product)}
-                            className="flex-1 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 py-2 text-center text-xs font-bold text-white transition hover:brightness-110"
+                            className="flex-1 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 py-2 text-center text-[11px] font-bold text-white transition hover:brightness-110 sm:text-xs"
                           >
                             Mua ngay
                           </button>
                           <button
                             type="button"
                             onClick={() => toggleCart(product.id)}
-                            className={`inline-flex items-center justify-center gap-1 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                            title={inCart ? "Bỏ khỏi giỏ" : "Thêm vào giỏ"}
+                            className={`inline-flex items-center justify-center gap-1 rounded-xl border px-2.5 py-2 text-[11px] font-semibold transition sm:px-3 sm:text-xs ${
                               inCart
                                 ? "border-emerald-400/50 bg-emerald-500/15 text-emerald-300"
                                 : "border-white/15 bg-white/5 text-slate-200 hover:border-cyan-400/40 hover:bg-white/10"
@@ -349,12 +350,12 @@ export function MarketplaceClient() {
                             {inCart ? (
                               <>
                                 <Check className="h-3.5 w-3.5" />
-                                Đã chọn
+                                <span className="hidden sm:inline">Đã chọn</span>
                               </>
                             ) : (
                               <>
                                 <Plus className="h-3.5 w-3.5" />
-                                Giỏ
+                                <span className="hidden sm:inline">Giỏ</span>
                               </>
                             )}
                           </button>

@@ -14,34 +14,40 @@ export function DemoModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-md sm:p-4"
       onClick={closeDemo}
     >
       <div
-        className="glass-card relative w-full max-w-2xl overflow-hidden rounded-3xl shadow-2xl"
+        className="glass-card relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={closeDemo}
-          className="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/60 text-slate-300 transition hover:bg-white/10 hover:text-white"
+          className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/70 text-slate-200 transition hover:bg-white/15 hover:text-white"
           aria-label="Đóng"
         >
           <X className="h-4 w-4" />
         </button>
 
-        <div className="grid md:grid-cols-5">
-          <div className="relative min-h-[240px] md:col-span-2">
+        <div className="flex flex-col md:flex-row">
+          <div className="flex w-full shrink-0 items-center justify-center bg-black md:w-[340px] lg:w-[370px]">
             {demoProduct.demoVideoUrl ? (
-              <VideoPlayer url={demoProduct.demoVideoUrl} autoPlay />
+              <VideoPlayer
+                url={demoProduct.demoVideoUrl}
+                autoPlay
+                className="max-h-[58vh] w-full bg-black object-contain md:max-h-[78vh]"
+              />
             ) : (
-              <ProductArtwork product={demoProduct} />
+              <div className="aspect-[9/16] max-h-[55vh] w-full md:max-h-[72vh]">
+                <ProductArtwork product={demoProduct} />
+              </div>
             )}
           </div>
 
-          <div className="flex flex-col justify-between p-6 md:col-span-3">
+          <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 pr-8">
                 <span className="rounded-md bg-cyan-500/15 px-2 py-0.5 font-mono text-xs font-bold text-cyan-300">
                   {demoProduct.code}
                 </span>
@@ -50,10 +56,10 @@ export function DemoModal() {
                 </span>
               </div>
 
-              <h3 className="mt-2 text-xl font-bold text-white">
+              <h3 className="mt-2 text-lg font-bold text-white sm:text-xl">
                 {demoProduct.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+              <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
                 {demoProduct.shortDesc}
               </p>
 
@@ -61,7 +67,7 @@ export function DemoModal() {
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                   Tài nguyên đi kèm
                 </p>
-                {demoProduct.deliverables.slice(0, 3).map((item, idx) => (
+                {demoProduct.deliverables.slice(0, 4).map((item, idx) => (
                   <div
                     key={idx}
                     className="flex items-start gap-2 text-xs text-slate-200"
