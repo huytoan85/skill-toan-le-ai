@@ -32,24 +32,24 @@ const CATEGORIES = [
 
 const FAQS = [
   {
-    q: "Skill và Tool tại Skill Toàn Lê AI hoạt động như thế nào?",
-    a: "Mỗi sản phẩm được đóng gói thành file .zip hoàn chỉnh gồm bộ Skill (SKILL.md + script tự động) hoặc phần mềm cài đặt sẵn cho Windows/macOS. Bạn chỉ cần tải về, giải nén và chạy theo video hướng dẫn đi kèm.",
+    q: "Skill và Tool hoạt động như thế nào?",
+    a: "Mỗi sản phẩm đóng gói sẵn file .zip kèm hướng dẫn chi tiết. Tải về, giải nén và chạy trực tiếp trên máy.",
   },
   {
-    q: "Người mới không biết lập trình có dùng được không?",
-    a: "Hoàn toàn được. Tất cả Skill và Tool đều có giao diện hoặc lệnh 1-click kèm script tự động cài đặt môi trường. Nếu gặp vướng mắc, bạn nhắn Zalo sẽ được hỗ trợ cài trực tiếp.",
+    q: "Người mới không biết code có dùng được không?",
+    a: "Có. Toàn bộ có lệnh 1-click và script cài tự động. Cần hỗ trợ chỉ việc nhắn Zalo.",
   },
   {
-    q: "Sau khi chuyển khoản VietQR bao lâu thì nhận được file?",
-    a: "Ngay khi bạn bấm 'Tôi đã chuyển khoản', hệ thống báo ngay về Telegram của Toàn Lê AI. Trong giờ làm việc, tài khoản của bạn sẽ được mở khóa trong vòng 3–10 phút.",
+    q: "Chuyển khoản VietQR bao lâu thì nhận được?",
+    a: "Khi bấm 'Tôi đã chuyển khoản xong', Admin nhận thông báo ngay và gửi mã kích hoạt qua Email trong 3–10 phút.",
   },
   {
-    q: "Chính sách giảm giá Combo tự động tính thế nào?",
-    a: `Bạn chỉ cần bấm '+ Thêm vào giỏ' từ 3 sản phẩm trở lên, hệ thống tự động giảm ngay 15%. Từ 5 sản phẩm trở lên giảm tự động 25%. Hoặc chọn gói Mở Toàn Sàn để sở hữu tất cả với giá ưu đãi nhất.`,
+    q: "Giảm giá Combo tính thế nào?",
+    a: "Thêm từ 3 sản phẩm vào giỏ giảm 15%, từ 5 sản phẩm giảm 25%. Hoặc chọn gói Mở Toàn Sàn VIP.",
   },
   {
-    q: "Mua gói Mở Toàn Sàn có được cập nhật các Tool/Skill mới sau này không?",
-    a: "Có. Toàn bộ Skill tạo video và Tool Flow mới phát hành trong tương lai đều được tự động mở khóa miễn phí trong tài khoản của bạn.",
+    q: "Gói Mở Toàn Sàn có được cập nhật sản phẩm mới không?",
+    a: "Có. Mọi Skill và Tool ra mắt sau này đều tự động mở khóa miễn phí trong tài khoản của bạn.",
   },
 ];
 
@@ -100,12 +100,10 @@ export function MarketplaceClient() {
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-semibold text-cyan-300">
               <span className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse" />
-              {publishedCount} Skill & Tool sẵn sàng · Combo giảm đến{" "}
-              {settings.combo5DiscountPercent}%
+              {publishedCount} Skill & Tool · Combo -{settings.combo5DiscountPercent}%
             </div>
 
-            <h1 className="mt-5 text-3xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-5xl">
-              Sàn{" "}
+            <h1 className="mt-4 text-3xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-5xl">
               <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 bg-clip-text text-transparent">
                 Skill Tạo Video
               </span>{" "}
@@ -115,32 +113,30 @@ export function MarketplaceClient() {
               </span>
             </h1>
 
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Mỗi sản phẩm là một bộ Skill hoặc phần mềm tự động hóa đóng gói
-              sẵn file <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-sm text-cyan-300">.zip</code> — tải về cài là chạy, sản xuất video
-              TikTok, Reels, YouTube Shorts hàng loạt chuẩn studio.
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+              Đóng gói sẵn file <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-cyan-300">.zip</code> — tải về chạy ngay, sản xuất video ngắn chuẩn studio.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href="#san"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-cyan-500/25 transition hover:brightness-110"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-cyan-500/25 transition hover:brightness-110"
               >
-                Khám phá Sàn Skill & Tool
+                Xem Sàn
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
                 href="#combo"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-white/10"
               >
-                Xem bảng giá Combo
+                Bảng giá Combo
               </a>
             </div>
           </div>
 
           {/* Highlighted VIP Card */}
           <div className="lg:col-span-5">
-            <div className="glass-card relative overflow-hidden rounded-3xl border-cyan-400/30 p-6 shadow-2xl shadow-cyan-950/50">
+            <div className="glass-card relative overflow-hidden rounded-3xl border-cyan-400/30 p-5 shadow-2xl shadow-cyan-950/50 sm:p-6">
               <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-cyan-500/20 blur-3xl" />
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 px-3 py-1 text-xs font-bold text-amber-300">
@@ -148,35 +144,33 @@ export function MarketplaceClient() {
                   ĐÁNG MUA NHẤT
                 </span>
                 <span className="font-mono text-xs text-slate-400">
-                  ALL-ACCESS PASS
+                  ALL-ACCESS
                 </span>
               </div>
 
-              <h2 className="mt-4 text-2xl font-bold text-white">
-                Mở Toàn Sàn Skill Toàn Lê AI
+              <h2 className="mt-3 text-xl font-bold text-white sm:text-2xl">
+                Mở Toàn Sàn VIP
               </h2>
-              <p className="mt-2 text-sm text-slate-300">
-                Sở hữu trọn bộ {publishedCount} Skill tạo video & Tool làm video
-                Flow hiện có, cộng thêm toàn bộ bản cập nhật và sản phẩm mới ra
-                mắt sau này.
+              <p className="mt-1.5 text-xs text-slate-300 sm:text-sm">
+                Trọn bộ {publishedCount} Skill & Tool hiện có + cập nhật mới miễn phí.
               </p>
 
-              <ul className="mt-4 space-y-2 text-xs text-slate-200">
+              <ul className="mt-3.5 space-y-2 text-xs text-slate-200">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-cyan-400" />
-                  Tải không giới hạn mọi file .zip & phần mềm
+                  Tải không giới hạn mọi file .zip
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-cyan-400" />
-                  Tặng full bộ 300+ Prompt & Script cài môi trường
+                  Tặng full bộ Quà tặng kèm
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-cyan-400" />
-                  Hỗ trợ kỹ thuật ưu tiên qua Zalo riêng
+                  Hỗ trợ Zalo ưu tiên 1-1
                 </li>
               </ul>
 
-              <div className="mt-6 flex items-end justify-between gap-4 border-t border-white/10 pt-5">
+              <div className="mt-5 flex items-end justify-between gap-4 border-t border-white/10 pt-4">
                 <div>
                   <div className="text-xs text-slate-400 line-through">
                     {formatVnd(settings.allAccessOriginalPriceVnd)}
@@ -188,7 +182,7 @@ export function MarketplaceClient() {
                 <button
                   type="button"
                   onClick={openAllAccessCheckout}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:brightness-110"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 px-5 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:brightness-110"
                 >
                   Mua toàn sàn
                   <ArrowRight className="h-4 w-4" />
@@ -200,25 +194,20 @@ export function MarketplaceClient() {
       </section>
 
       {/* CATALOG SECTION */}
-      <section id="san" className="mx-auto max-w-6xl px-4 py-10">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-cyan-400">
-              // CATALOG SẢN PHẨM
-            </span>
-            <h2 className="mt-1 text-2xl font-bold text-white sm:text-3xl">
-              Skill Tạo Video & Tool Flow AI
-            </h2>
-          </div>
+      <section id="san" className="mx-auto max-w-6xl px-4 py-8">
+        <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
+          <h2 className="text-xl font-bold text-white sm:text-2xl">
+            Sàn Skill & Tool
+          </h2>
 
-          <div className="relative w-full md:w-80">
+          <div className="relative w-full md:w-72">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Tìm Skill, Tool Flow, mã SK01..."
-              className="w-full rounded-xl border border-white/15 bg-white/5 py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+              placeholder="Tìm Skill, Tool..."
+              className="w-full rounded-xl border border-white/15 bg-white/5 py-2 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
             />
           </div>
         </div>
@@ -371,49 +360,46 @@ export function MarketplaceClient() {
       </section>
 
       {/* STATS / HIGHLIGHTS STRIP */}
-      <section className="mx-auto max-w-6xl px-4 py-8">
-        <div className="glass-card grid gap-6 rounded-3xl p-6 sm:grid-cols-3 sm:p-8">
-          <div className="flex items-start gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-cyan-500/15 text-cyan-400">
+      <section className="mx-auto max-w-6xl px-4 py-6">
+        <div className="glass-card grid gap-5 rounded-3xl p-5 sm:grid-cols-3 sm:p-6">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400">
               <Download className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-lg font-bold text-white">
+              <div className="text-sm font-bold text-white">
                 Tải file .zip dùng ngay
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-slate-400">
-                Đóng gói gọn gàng, không phụ thuộc server ngoài, chạy trực tiếp
-                trên máy tính cá nhân.
+              <p className="text-xs text-slate-400">
+                Cài trực tiếp trên Windows/macOS.
               </p>
             </div>
           </div>
 
-          <div className="flex items-start gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-indigo-500/15 text-indigo-400">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-400">
               <Zap className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-lg font-bold text-white">
+              <div className="text-sm font-bold text-white">
                 Tối ưu quy trình Flow AI
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-slate-400">
-                Tự động hóa từ khâu kịch bản, render đa cảnh trên Google Flow
-                đến xuất bản video hoàn chỉnh.
+              <p className="text-xs text-slate-400">
+                Tự động hóa từ kịch bản đến render.
               </p>
             </div>
           </div>
 
-          <div className="flex items-start gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-400">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-lg font-bold text-white">
-                VietQR 0% phí & Duyệt nhanh
+              <div className="text-sm font-bold text-white">
+                VietQR 0% phí · Duyệt nhanh
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-slate-400">
-                Quét mã ngân hàng tiện lợi, báo Telegram tức thì và mở khóa
-                quyền tải vĩnh viễn.
+              <p className="text-xs text-slate-400">
+                Nhận mã kích hoạt qua Email.
               </p>
             </div>
           </div>
@@ -421,34 +407,31 @@ export function MarketplaceClient() {
       </section>
 
       {/* BONUS SECTION */}
-      <section id="qua" className="mx-auto max-w-6xl px-4 py-10">
-        <div className="relative overflow-hidden rounded-3xl border border-indigo-400/25 bg-gradient-to-br from-indigo-950/60 via-[#0b1120] to-cyan-950/40 p-6 sm:p-10">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
-            <div className="max-w-2xl">
+      <section id="qua" className="mx-auto max-w-6xl px-4 py-6">
+        <div className="relative overflow-hidden rounded-3xl border border-indigo-400/25 bg-gradient-to-br from-indigo-950/60 via-[#0b1120] to-cyan-950/40 p-6 sm:p-8">
+          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
+            <div className="max-w-xl">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/20 px-3 py-1 text-xs font-bold text-indigo-300">
                 <Gift className="h-3.5 w-3.5" />
-                QUÀ TẶNG KÈM ĐỘC QUYỀN
+                QUÀ TẶNG KÈM
               </span>
-              <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">
-                Mua bất kỳ Skill hoặc Tool nào — Tặng ngay bộ 300+ Prompt &
-                Script cài môi trường
+              <h2 className="mt-2.5 text-xl font-bold text-white sm:text-2xl">
+                Mua bất kỳ sản phẩm nào — Tặng bộ Prompt & Script cài nhanh
               </h2>
-              <p className="mt-2 text-sm text-slate-300">
-                Quà tặng tự động mở khóa trong trang{" "}
-                <strong className="text-white">Tài khoản</strong> ngay sau khi
-                đơn hàng đầu tiên của bạn được duyệt.
+              <p className="mt-1.5 text-xs text-slate-300 sm:text-sm">
+                Tự động mở khóa trong mục <strong className="text-white">Tài khoản</strong> sau khi duyệt đơn.
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-3">
               <a
                 href="#san"
-                className="rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-slate-200"
+                className="rounded-xl bg-white px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-slate-200 sm:text-sm"
               >
                 Chọn Skill ngay
               </a>
               <Link
                 href="/tai-khoan"
-                className="rounded-xl border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
+                className="rounded-xl border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition hover:bg-white/10 sm:text-sm"
               >
                 Vào Tài khoản
               </Link>
@@ -458,97 +441,87 @@ export function MarketplaceClient() {
       </section>
 
       {/* COMBO PRICING SECTION */}
-      <section id="combo" className="mx-auto max-w-6xl px-4 py-12">
+      <section id="combo" className="mx-auto max-w-6xl px-4 py-10">
         <div className="text-center">
-          <span className="font-mono text-xs font-bold uppercase tracking-widest text-cyan-400">
-            // BẢNG GIÁ COMBO
-          </span>
-          <h2 className="mt-1 text-2xl font-bold text-white sm:text-3xl">
-            Mua theo Combo, tiết kiệm đến {settings.combo5DiscountPercent}%
+          <h2 className="text-2xl font-bold text-white sm:text-3xl">
+            Mua theo Combo — Giảm đến {settings.combo5DiscountPercent}%
           </h2>
-          <p className="mt-2 text-sm text-slate-400">
-            Hệ thống tự động áp dụng giảm giá ngay khi bạn thêm đủ số lượng vào
-            giỏ hàng.
+          <p className="mt-1.5 text-xs text-slate-400 sm:text-sm">
+            Giảm giá tự động áp dụng khi thêm vào giỏ hàng.
           </p>
         </div>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
           {/* Tier 1 */}
-          <div className="glass-card flex flex-col justify-between rounded-3xl p-6">
+          <div className="glass-card flex flex-col justify-between rounded-3xl p-5 sm:p-6">
             <div>
               <div className="flex items-center justify-between">
                 <span className="text-sm font-bold text-slate-200">
                   Combo 3+ Sản phẩm
                 </span>
                 <span className="rounded-full bg-cyan-500/15 px-2.5 py-0.5 text-xs font-bold text-cyan-300">
-                  Giảm {settings.combo3DiscountPercent}%
+                  -{settings.combo3DiscountPercent}%
                 </span>
               </div>
-              <p className="mt-2 text-xs text-slate-400">
-                Phù hợp cho người mới bắt đầu xây 1–2 kênh video AI.
-              </p>
-              <ul className="mt-5 space-y-2.5 text-xs text-slate-300">
+              <ul className="mt-4 space-y-2 text-xs text-slate-300">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-cyan-400" />
-                  Tự chọn bất kỳ Skill hoặc Tool Flow
+                  Tự chọn Skill hoặc Tool bất kỳ
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-cyan-400" />
-                  Tự động trừ {settings.combo3DiscountPercent}% trong giỏ hàng
+                  Tự động giảm {settings.combo3DiscountPercent}% trong giỏ
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-cyan-400" />
-                  Nhận trọn bộ quà tặng kèm
+                  Kèm đủ bộ Quà tặng
                 </li>
               </ul>
             </div>
             <a
               href="#san"
-              className="mt-6 block rounded-xl border border-white/15 bg-white/5 py-2.5 text-center text-xs font-bold text-white transition hover:bg-white/10"
+              className="mt-5 block rounded-xl border border-white/15 bg-white/5 py-2.5 text-center text-xs font-bold text-white transition hover:bg-white/10"
             >
               Chọn 3 sản phẩm →
             </a>
           </div>
 
           {/* Tier 2 */}
-          <div className="glass-card flex flex-col justify-between rounded-3xl border-indigo-400/35 p-6">
+          <div className="glass-card flex flex-col justify-between rounded-3xl border-indigo-400/35 p-5 sm:p-6">
             <div>
               <div className="flex items-center justify-between">
                 <span className="text-sm font-bold text-white">
                   Combo 5+ Sản phẩm
                 </span>
                 <span className="rounded-full bg-indigo-500/20 px-2.5 py-0.5 text-xs font-bold text-indigo-300">
-                  Giảm {settings.combo5DiscountPercent}%
+                  -{settings.combo5DiscountPercent}%
                 </span>
               </div>
-              <p className="mt-2 text-xs text-slate-400">
-                Tối ưu chi phí cho creator sản xuất đa dạng chủ đề video.
-              </p>
-              <ul className="mt-5 space-y-2.5 text-xs text-slate-300">
+              <ul className="mt-4 space-y-2 text-xs text-slate-300">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-indigo-400" />
                   Tự chọn 5+ Skill & Tool bất kỳ
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-indigo-400" />
-                  Tự động trừ {settings.combo5DiscountPercent}% trong giỏ hàng
+                  Tự động giảm {settings.combo5DiscountPercent}% trong giỏ
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-indigo-400" />
-                  Hỗ trợ cài đặt môi trường qua Ultraview/Zalo
+                  Hỗ trợ cài đặt qua Zalo/Ultraview
                 </li>
               </ul>
             </div>
             <a
               href="#san"
-              className="mt-6 block rounded-xl bg-indigo-500/20 py-2.5 text-center text-xs font-bold text-indigo-200 transition hover:bg-indigo-500/30"
+              className="mt-5 block rounded-xl bg-indigo-500/20 py-2.5 text-center text-xs font-bold text-indigo-200 transition hover:bg-indigo-500/30"
             >
               Chọn 5 sản phẩm →
             </a>
           </div>
 
           {/* Tier 3: All Access */}
-          <div className="glass-card relative flex flex-col justify-between overflow-hidden rounded-3xl border-cyan-400/45 p-6 shadow-xl shadow-cyan-950/40">
+          <div className="glass-card relative flex flex-col justify-between overflow-hidden rounded-3xl border-cyan-400/45 p-5 shadow-xl shadow-cyan-950/40 sm:p-6">
             <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-cyan-500/20 blur-2xl" />
             <div>
               <div className="flex items-center justify-between">
@@ -559,7 +532,7 @@ export function MarketplaceClient() {
                   Trọn bộ
                 </span>
               </div>
-              <div className="mt-3 flex items-baseline gap-2">
+              <div className="mt-2.5 flex items-baseline gap-2">
                 <span className="font-mono text-2xl font-extrabold text-cyan-400">
                   {formatVnd(settings.allAccessPriceVnd)}
                 </span>
@@ -567,14 +540,14 @@ export function MarketplaceClient() {
                   {formatVnd(settings.allAccessOriginalPriceVnd)}
                 </span>
               </div>
-              <ul className="mt-4 space-y-2.5 text-xs text-slate-200">
+              <ul className="mt-3.5 space-y-2 text-xs text-slate-200">
                 <li className="flex items-center gap-2">
                   <Layers className="h-4 w-4 text-cyan-400" />
-                  Mở khóa toàn bộ {publishedCount} Skill & Tool hiện có
+                  Mở toàn bộ {publishedCount} Skill & Tool
                 </li>
                 <li className="flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-cyan-400" />
-                  Tự động nhận miễn phí mọi sản phẩm ra mắt mới
+                  Cập nhật sản phẩm mới miễn phí
                 </li>
                 <li className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-cyan-400" />
@@ -585,7 +558,7 @@ export function MarketplaceClient() {
             <button
               type="button"
               onClick={openAllAccessCheckout}
-              className="mt-6 block w-full rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 py-2.5 text-center text-xs font-bold text-white shadow-lg shadow-cyan-500/25 transition hover:brightness-110"
+              className="mt-5 block w-full rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 py-2.5 text-center text-xs font-bold text-white shadow-lg shadow-cyan-500/25 transition hover:brightness-110"
             >
               Mở toàn sàn ngay →
             </button>
@@ -594,17 +567,12 @@ export function MarketplaceClient() {
       </section>
 
       {/* FAQ SECTION */}
-      <section id="faq" className="mx-auto max-w-4xl px-4 py-12">
-        <div className="text-center">
-          <span className="font-mono text-xs font-bold uppercase tracking-widest text-cyan-400">
-            // CÂU HỎI THƯỜNG GẶP
-          </span>
-          <h2 className="mt-1 text-2xl font-bold text-white sm:text-3xl">
-            Giải đáp nhanh trước khi mua
-          </h2>
-        </div>
+      <section id="faq" className="mx-auto max-w-4xl px-4 py-8">
+        <h2 className="text-center text-xl font-bold text-white sm:text-2xl">
+          Câu hỏi thường gặp
+        </h2>
 
-        <div className="mt-8 space-y-3">
+        <div className="mt-6 space-y-2.5">
           {FAQS.map((item, idx) => (
             <details
               key={idx}

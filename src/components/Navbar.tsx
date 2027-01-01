@@ -22,21 +22,18 @@ export function Navbar() {
                 AI
               </span>
             </span>
-            <span className="hidden text-[11px] font-medium text-slate-400 sm:block">
-              Skill Video & Tool Flow Automation
-            </span>
           </div>
         </Link>
 
         <nav className="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex">
           <Link href="/#san" className="transition-colors hover:text-cyan-400">
-            Sàn Skill & Tool
+            Sàn Skill
           </Link>
           <Link
             href="/#combo"
             className="transition-colors hover:text-cyan-400"
           >
-            Gói Combo
+            Combo
           </Link>
           <Link href="/#qua" className="transition-colors hover:text-cyan-400">
             Quà tặng
