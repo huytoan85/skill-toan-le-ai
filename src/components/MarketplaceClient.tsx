@@ -98,12 +98,17 @@ export function MarketplaceClient() {
       <section className="mx-auto max-w-6xl px-4 pb-8 pt-6 md:pb-12 md:pt-14">
         <div className="grid items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-semibold text-cyan-300">
-              <span className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse" />
-              {publishedCount} Skill & Tool · Combo -{settings.combo5DiscountPercent}%
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 text-xs font-semibold text-cyan-300">
+                <span className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse" />
+                {publishedCount} Skill & Tool
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-red-600 to-rose-500 px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-white shadow-lg shadow-red-600/40">
+                🔥 HOT · Combo -{settings.combo5DiscountPercent}%
+              </span>
             </div>
 
-            <h1 className="mt-4 text-3xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-5xl">
+            <h1 className="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-white sm:whitespace-nowrap sm:text-3xl lg:text-[36px] xl:text-[40px]">
               <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 bg-clip-text text-transparent">
                 Skill Tạo Video
               </span>{" "}
@@ -444,7 +449,10 @@ export function MarketplaceClient() {
       <section id="combo" className="mx-auto max-w-6xl px-4 py-10">
         <div className="text-center">
           <h2 className="text-2xl font-bold text-white sm:text-3xl">
-            Mua theo Combo — Giảm đến {settings.combo5DiscountPercent}%
+            Mua theo Combo —{" "}
+            <span className="bg-gradient-to-r from-red-500 to-rose-400 bg-clip-text font-extrabold text-transparent">
+              Giảm đến {settings.combo5DiscountPercent}%
+            </span>
           </h2>
           <p className="mt-1.5 text-xs text-slate-400 sm:text-sm">
             Giảm giá tự động áp dụng khi thêm vào giỏ hàng.
@@ -493,8 +501,8 @@ export function MarketplaceClient() {
                 <span className="text-sm font-bold text-white">
                   Combo 5+ Sản phẩm
                 </span>
-                <span className="rounded-full bg-indigo-500/20 px-2.5 py-0.5 text-xs font-bold text-indigo-300">
-                  -{settings.combo5DiscountPercent}%
+                <span className="rounded-full bg-gradient-to-r from-red-600 to-rose-500 px-2.5 py-0.5 text-xs font-extrabold text-white shadow-md shadow-red-600/30">
+                  HOT -{settings.combo5DiscountPercent}%
                 </span>
               </div>
               <ul className="mt-4 space-y-2 text-xs text-slate-300">
