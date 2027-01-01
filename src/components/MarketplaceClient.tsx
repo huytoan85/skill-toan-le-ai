@@ -108,7 +108,7 @@ export function MarketplaceClient() {
               </span>
             </div>
 
-            <h1 className="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-white sm:whitespace-nowrap sm:text-3xl lg:text-[36px] xl:text-[40px]">
+            <h1 className="mt-4 whitespace-nowrap text-[clamp(1.2rem,5.2vw,2.5rem)] font-extrabold leading-tight tracking-tight text-white">
               <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 bg-clip-text text-transparent">
                 Skill Tạo Video
               </span>{" "}
@@ -118,7 +118,7 @@ export function MarketplaceClient() {
               </span>
             </h1>
 
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+            <p className="mt-3 max-w-xl text-balance text-sm leading-relaxed text-slate-300 sm:text-base">
               Đóng gói sẵn file <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-cyan-300">.zip</code> — tải về chạy ngay, sản xuất video ngắn chuẩn studio.
             </p>
 
@@ -156,8 +156,8 @@ export function MarketplaceClient() {
               <h2 className="mt-3 text-xl font-bold text-white sm:text-2xl">
                 Mở Toàn Sàn VIP
               </h2>
-              <p className="mt-1.5 text-xs text-slate-300 sm:text-sm">
-                Trọn bộ {publishedCount} Skill & Tool hiện có + cập nhật mới miễn phí.
+              <p className="mt-1.5 text-balance text-xs text-slate-300 sm:text-sm">
+                Trọn bộ {publishedCount} Skill & Tool + cập nhật miễn phí.
               </p>
 
               <ul className="mt-3.5 space-y-2 text-xs text-slate-200">
@@ -175,19 +175,19 @@ export function MarketplaceClient() {
                 </li>
               </ul>
 
-              <div className="mt-5 flex items-end justify-between gap-4 border-t border-white/10 pt-4">
-                <div>
-                  <div className="text-xs text-slate-400 line-through">
+              <div className="mt-5 flex items-center justify-between gap-2.5 border-t border-white/10 pt-4 sm:gap-4">
+                <div className="min-w-0">
+                  <div className="whitespace-nowrap text-xs text-slate-400 line-through">
                     {formatVnd(settings.allAccessOriginalPriceVnd)}
                   </div>
-                  <div className="font-mono text-2xl font-extrabold text-cyan-400">
+                  <div className="whitespace-nowrap font-mono text-xl font-extrabold text-cyan-400 sm:text-2xl">
                     {formatVnd(settings.allAccessPriceVnd)}
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={openAllAccessCheckout}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 px-5 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:brightness-110"
+                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 px-4 py-2.5 text-xs font-bold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:brightness-110 sm:gap-2 sm:px-5 sm:text-sm"
                 >
                   Mua toàn sàn
                   <ArrowRight className="h-4 w-4" />
@@ -541,10 +541,10 @@ export function MarketplaceClient() {
                 </span>
               </div>
               <div className="mt-2.5 flex items-baseline gap-2">
-                <span className="font-mono text-2xl font-extrabold text-cyan-400">
+                <span className="whitespace-nowrap font-mono text-2xl font-extrabold text-cyan-400">
                   {formatVnd(settings.allAccessPriceVnd)}
                 </span>
-                <span className="text-xs text-slate-500 line-through">
+                <span className="whitespace-nowrap text-xs text-slate-500 line-through">
                   {formatVnd(settings.allAccessOriginalPriceVnd)}
                 </span>
               </div>
